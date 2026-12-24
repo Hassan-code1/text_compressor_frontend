@@ -43,7 +43,7 @@ function Gauge({ value, max, label, color = '#24E0F5' }) {
 }
 
 export default function EntropyDashboard({ stats }) {
-    const { originalSize, compressedSize, freqs, codes } = stats || {};
+    const { originalSize, freqs, codes } = stats || {};
 
     const total = originalSize || 0;
 

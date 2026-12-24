@@ -32,7 +32,9 @@ const Shuffle = ({
   triggerOnHover = true
 }) => {
   const ref = useRef(null);
-  const [fontsLoaded, setFontsLoaded] = useState(false);
+  const [fontsLoaded, setFontsLoaded] = useState(
+    () => typeof document !== 'undefined' && (!('fonts' in document) || document.fonts.status === 'loaded')
+  );
   const [ready, setReady] = useState(false);
 
   const splitRef = useRef(null);
@@ -56,11 +58,15 @@ const Shuffle = ({
   }, [threshold, rootMargin]);
 
   useEffect(() => {
-    if ('fonts' in document) {
-      if (document.fonts.status === 'loaded') setFontsLoaded(true);
-      else document.fonts.ready.then(() => setFontsLoaded(true));
-    } else setFontsLoaded(true);
-  }, []);
+    if (fontsLoaded || typeof document === 'undefined' || !('fonts' in document)) return;
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active) setFontsLoaded(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [fontsLoaded]);
 
   useGSAP(
     () => {
@@ -385,7 +391,11 @@ const Shuffle = ({
   const Tag = tag || 'p';
   const commonStyle = useMemo(() => ({ textAlign, ...style }), [textAlign, style]);
 
-  return React.createElement(Tag, { ref: ref, className: classes, style: commonStyle }, text);
+  return (
+    <Tag ref={ref} className={classes} style={commonStyle}>
+      {text}
+    </Tag>
+  );
 };
 
 export default Shuffle;

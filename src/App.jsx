@@ -124,17 +124,19 @@ function App() {
   const [isCursorOn, setCursorOn] = useState(false);
   const [activeTab, setActiveTab] = useState('stats');
   const [useRle, setUseRle] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const isBinaryFile = file && !file.name.endsWith('.txt') && !file.name.endsWith('.huff') && !file.name.endsWith('.bin');
 
   const handleUpload = async () => {
     if (!file && !inputText) {
-      alert("Please select a file or paste text first.");
+      setErrorMsg("Please select a file or paste text first.");
       return;
     }
 
     setLoading(true);
     setStats(null);
     setDownloadUrl("");
+    setErrorMsg("");
 
     const formData = new FormData();
     if (file) {
@@ -169,7 +171,7 @@ function App() {
         error.response?.data?.details ||
         error.message ||
         "Unknown error. Please check the backend connection.";
-      alert(`Error: ${msg}`);
+      setErrorMsg(msg);
     } finally {
       setLoading(false);
     }
@@ -183,6 +185,7 @@ function App() {
     setDownloadUrl("");
     setActiveTab('stats');
     setUseRle(false);
+    setErrorMsg("");
   };
 
   return (
@@ -283,6 +286,19 @@ function App() {
             </div>
 
             {/* RLE toggle — compress mode only */}
+            {errorMsg && (
+              <div role="alert" className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-500/40 bg-red-950/50 px-4 py-3 text-sm text-red-200">
+                <span>{errorMsg}</span>
+                <button
+                  type="button"
+                  onClick={() => setErrorMsg("")}
+                  aria-label="Dismiss error"
+                  className="text-red-300 hover:text-white transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
             {mode && (
               <div className="flex items-center justify-end mb-2 gap-3">
                 <button

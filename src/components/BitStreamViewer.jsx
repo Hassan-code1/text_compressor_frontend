@@ -63,7 +63,7 @@ export default function BitStreamViewer({ bitPreview }) {
             {/* Bit stream ribbon */}
             <div className="rounded-xl bg-black/40 border border-white/10 p-4 overflow-x-auto">
                 <div className="flex flex-wrap gap-px" style={{ fontFamily: 'monospace' }}>
-                    {flatBits.map(({ bitChar, charIdx, ch }, i) => {
+                    {flatBits.map(({ bitChar, charIdx }, i) => {
                         const isHovered = hoveredIdx === i;
                         const isSameChar = hovered && hovered.charIdx === charIdx;
                         return (
