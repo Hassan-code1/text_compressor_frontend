@@ -3,8 +3,8 @@ import axios from 'axios';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import {
-  FileText, Sparkles, Download, RefreshCw, ArrowRight, Code,
-  CheckCircle, File, FileType, X, Mail, Linkedin, User
+  Sparkles, Download, RefreshCw, ArrowRight, Code,
+  File, FileType, X, Mail, Linkedin, User
 } from 'lucide-react';
 import LetterGlitch from './components/LetterGlitch';
 import SplashCursor from './components/SplashCursor';
@@ -221,8 +221,8 @@ function App() {
         {/* HEADER */}
         <header className="flex justify-center mb-12 animate-fade-in">
           <div className="relative backdrop-blur-md bg-black/60 border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl max-w-3xl text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#24E0F5]/20 to-[#24E0F5]/5 border border-[#24E0F5]/20 mb-6 shadow-[0_0_15px_rgba(36,224,245,0.3)]">
-              <FileText className="w-8 h-8 text-[#24E0F5]" />
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-black/40 border border-[#24E0F5]/20 mb-6 shadow-[0_0_15px_rgba(36,224,245,0.3)] overflow-hidden">
+              <img src="/logo.svg" alt="Huffman Text Compressor logo" className="w-14 h-14" />
             </div>
             <AnimatedTitle
               text="Text Compressor"
